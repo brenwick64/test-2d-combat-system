@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://dm1ell2j6y1k8"]
+
+[ext_resource type="PackedScene" uid="uid://dd50nr38qwta2" path="res://scenes/maps/game_tile_map.tscn" id="1_bemee"]
+[ext_resource type="PackedScene" uid="uid://b0ab8fs3afmu7" path="res://scenes/player/player.tscn" id="2_acxvi"]
+
+[node name="Main2" type="Node2D" unique_id=712173856]
+
+[node name="GameTileMap" parent="." unique_id=1442313290 instance=ExtResource("1_bemee")]
+
+[node name="Player" parent="." unique_id=1463646015 instance=ExtResource("2_acxvi")]
+position = Vector2(281, 168)

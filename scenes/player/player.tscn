@@ -3,9 +3,10 @@
 [ext_resource type="Script" uid="uid://xfsix6kfiu2d" path="res://scenes/player/player.gd" id="1_sweqy"]
 [ext_resource type="PackedScene" uid="uid://df3hcl4yuebec" path="res://scenes/composition/input_component/input_component.tscn" id="2_2hs0m"]
 [ext_resource type="PackedScene" uid="uid://d3c35gl4vf5d0" path="res://scenes/composition/movement_component/movement_component.tscn" id="3_1jxqw"]
-[ext_resource type="Script" uid="uid://ktime8phhfva" path="res://aiming_component.gd" id="4_75vfm"]
+[ext_resource type="PackedScene" uid="uid://k6g44k4i0xid" path="res://scenes/composition/aiming_component/aiming_component.tscn" id="4_75vfm"]
 [ext_resource type="PackedScene" uid="uid://e4wknnqy5wlh" path="res://scenes/composition/animation_component/animation_component.tscn" id="4_dw050"]
 [ext_resource type="Texture2D" uid="uid://c627buke5il8x" path="res://assets/sprites/player/player.png" id="5_b26j0"]
+[ext_resource type="PackedScene" uid="uid://dy0v7po7nf3rs" path="res://test_weapon.tscn" id="9_5gtgg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_opdms"]
 atlas = ExtResource("5_b26j0")
@@ -187,22 +188,23 @@ script = ExtResource("1_sweqy")
 [node name="MovementComponent" parent="." unique_id=968025378 node_paths=PackedStringArray("moveable") instance=ExtResource("3_1jxqw")]
 moveable = NodePath("..")
 
-[node name="AimingComponent" type="Node" parent="." unique_id=1307767527]
-script = ExtResource("4_75vfm")
+[node name="AimingComponent" parent="." unique_id=136398203 instance=ExtResource("4_75vfm")]
 
 [node name="AnimationComponent" parent="." unique_id=1422901011 node_paths=PackedStringArray("animation_player") instance=ExtResource("4_dw050")]
 animation_player = NodePath("../MovementAnimations")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=2111242115]
-position = Vector2(-2, -2)
+position = Vector2(0, -11)
 texture = SubResource("AtlasTexture_opdms")
 hframes = 4
 vframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1495780857]
-position = Vector2(-2, 6)
+position = Vector2(0, -4)
 shape = SubResource("CircleShape2D_fsnba")
 
 [node name="MovementAnimations" type="AnimationPlayer" parent="." unique_id=1114285326]
 libraries/ = SubResource("AnimationLibrary_xdbdq")
 autoplay = &"idle_down"
+
+[node name="TestWeapon" parent="." unique_id=221077419 instance=ExtResource("9_5gtgg")]

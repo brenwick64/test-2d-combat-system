@@ -1,0 +1,58 @@
+[gd_scene format=3 uid="uid://dy0v7po7nf3rs"]
+
+[ext_resource type="Script" uid="uid://4dyltgvyd1lc" path="res://test_weapon.gd" id="1_ccadw"]
+[ext_resource type="Texture2D" uid="uid://b7grxwaily18s" path="res://assets/sprites/weapons/weapons.png" id="2_565ep"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qek5x"]
+atlas = ExtResource("2_565ep")
+region = Rect2(32, 3, 12, 13)
+
+[sub_resource type="Animation" id="Animation_ccadw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_565ep"]
+resource_name = "slash_left"
+length = 0.25
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:rotation")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.25),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [0.0, -3.141592653589793, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7wrp6"]
+_data = {
+&"RESET": SubResource("Animation_ccadw"),
+&"slash_left": SubResource("Animation_565ep")
+}
+
+[node name="TestWeapon" type="Node2D" unique_id=221077419]
+position = Vector2(-1, 1)
+script = ExtResource("1_ccadw")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=129127265]
+texture_filter = 1
+position = Vector2(1, -1)
+texture = SubResource("AtlasTexture_qek5x")
+offset = Vector2(5, -6)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=180123587]
+libraries/ = SubResource("AnimationLibrary_7wrp6")
